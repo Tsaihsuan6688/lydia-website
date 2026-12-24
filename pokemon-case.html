@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An independent Pokémon merchandise case exploring initial buy quantities, inventory risk and evidence needed before purchase commitment.">
+    <title>Initial Buy Risk Assessment | Lydia Huang</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pokemon-case.css">
+    <script src="pokemon-case.js" defer></script>
+  </head>
+  <body class="case-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="index.html">Lydia Huang</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="journey.html">Journey</a>
+        <a href="projects.html">Projects</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="case-hero">
+        <p class="eyebrow">01 / GAMING MERCHANDISE · INDEPENDENT CASE</p>
+        <h1>How much is enough?</h1>
+        <p class="lead">
+          An initial buy decision for Pokémon Center merchandise—when the product is visible, but demand
+          and supplier terms are not.
+        </p>
+        <div class="tags">
+          <span>Public-source research</span>
+          <span>Scenario analysis</span>
+          <span>Excel · Python · Power BI</span>
+        </div>
+        <a class="primary-link" href="#explorer">Explore the trade-off ↓</a>
+        <p class="small">
+          Focal product: Penny’s Eevee Backpack · US market · Illustrative operating assumptions
+        </p>
+      </section>
+
+      <section class="section split">
+        <div>
+          <p class="eyebrow">THE DECISION</p>
+          <h2>Compare risk before committing to a buy.</h2>
+        </div>
+        <div>
+          <p>
+            How do six selected order quantities perform under different demand, purchase-cost and
+            leftover-recovery assumptions? What evidence would be needed before placing an order?
+          </p>
+          <p>
+            This case compares alternatives. It does not forecast Pokémon sales or identify a globally
+            optimal order quantity.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">RESEARCH → MODEL</p>
+        <h2>What the product research can—and cannot—tell us.</h2>
+        <div class="evidence-grid">
+
+          <article>
+            <span class="badge">Historical reference</span>
+            <h3>USD 69.99</h3>
+            <p>
+              Reported by Siliconera on May 14, 2025. Used as a fixed selling-price baseline; not a claim about today’s price. <a href="#source-price">[1]</a>
+            </p>
+          </article>
+
+          <article>
+            <span class="badge">Product context</span>
+            <h3>Accessory / plush backpack</h3>
+            <p>
+              A game-inspired replica associated with Scarlet / Violet. This supports the merchandise scope, not an estimate of factory cost or lead time. <a href="#source-price">[1]</a>
+            </p>
+          </article>
+
+          <article>
+            <span class="badge neutral">Not established</span>
+            <h3>No verified sales deadline</h3>
+            <p>
+              The reviewed evidence does not establish a seasonal or event cutoff. A 12-week analysis
+              period does not imply that this product becomes obsolete afterward.
+            </p>
+          </article>
+        </div>
+
+        <details class="method">
+          <summary>How the four classification dimensions affect this case</summary>
+          <div class="table-wrap">
+            <table>
+              <caption>Classification is used to set model boundaries.</caption>
+              <thead>
+                <tr>
+                  <th>Dimension</th>
+                  <th>Recorded interpretation</th>
+                  <th>Decision implication</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Product category</td>
+                  <td>Accessory / plush backpack</td>
+                  <td>Relevant to merchandise purchasing; supplier terms still need verification.</td>
+                </tr>
+                <tr>
+                  <td>Seasonal theme</td>
+                  <td>Not established</td>
+                  <td>No seasonal clearance deadline assumed as fact.</td>
+                </tr>
+                <tr>
+                  <td>Event theme</td>
+                  <td>Not established</td>
+                  <td>No anniversary launch cutoff inferred.</td>
+                </tr>
+                <tr>
+                  <td>Collaboration / series</td>
+                  <td>Scarlet / Violet game replica</td>
+                  <td>Design context does not identify the factory or approval schedule.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <section class="section explorer" id="explorer">
+        <p class="eyebrow">TRY THE DECISION</p>
+        <h2>More stock. More exposure.</h2>
+        <p>
+          Change the assumptions. Compare contribution with leftover inventory, missed sales and the
+          amount committed to purchasing.
+        </p>
+        <noscript>
+          <p>The explorer requires JavaScript. You can download the full scenario CSV below.</p>
+        </noscript>
+
+        <form class="controls" onsubmit="return false">
+          <label>
+            Demand scenario
+            <span class="unit">units · not a forecast</span>
+            <select id="demand">
+              <option>400</option>
+              <option selected>600</option>
+              <option>900</option>
+            </select>
+          </label>
+          <label>
+            Unit purchase cost
+            <span class="unit">USD · assumed, excludes freight</span>
+            <input id="cost" type="range" min="15" max="35" step="1" value="25">
+            <output id="cost-label" for="cost">USD 25.00</output>
+          </label>
+          <label>
+            Leftover recovery
+            <span class="unit">USD per unit · assumed</span>
+            <select id="recovery">
+              <option value="0">USD 0</option>
+              <option value="5">USD 5</option>
+              <option value="10" selected>USD 10</option>
+            </select>
+          </label>
+          <label>
+            Inspect an order
+            <span class="unit">units · selected alternatives</span>
+            <select id="quantity">
+              <option>500</option>
+              <option selected>600</option>
+              <option>700</option>
+              <option>800</option>
+              <option>900</option>
+              <option>1000</option>
+            </select>
+          </label>
+        </form>
+        <div class="explorer-top">
+          <p id="scenario-label" aria-live="polite"></p>
+          <button type="button" id="reset">Reset assumptions</button>
+        </div>
+        <div class="kpis" id="kpis" aria-live="polite"></div>
+        <div class="chart-layout">
+          <div>
+            <h3>Model contribution by order quantity</h3>
+            <p class="small">USD · highlighted bar = inspected order</p>
+            <div id="bars" role="img" aria-label="Contribution comparison"></div>
+          </div>
+          <aside class="insight">
+            <p class="eyebrow">WHAT CHANGES?</p>
+            <p id="insight" aria-live="polite"></p>
+            <p class="small">
+              A favorable result in one demand scenario is not an order recommendation. No scenario
+              probabilities are assigned.
+            </p>
+          </aside>
+        </div>
+        <div class="table-wrap">
+          <table id="results">
+            <caption>All six alternatives under the selected assumptions</caption>
+            <thead>
+              <tr>
+                <th scope="col">Order units</th>
+                <th scope="col">Regular sales</th>
+                <th scope="col">Leftover units</th>
+                <th scope="col">Unmet demand</th>
+                <th scope="col">Purchase commitment (USD)</th>
+                <th scope="col">Contribution (USD)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="small">
+          Selling price fixed at USD 69.99. Assumed MOQ: 500 units, not a 500-unit order multiple. Six
+          quantities are a test grid, not a global optimum.
+        </p>
+
+        <details class="method">
+          <summary>Calculation and assumptions</summary>
+          <p>
+            <strong>Contribution = regular sales × selling price + leftover units × recovery value −
+            order quantity × unit purchase cost.</strong>
+          </p>
+          <p>
+            Regular sales = the smaller of order quantity and demand. Leftovers = order quantity −
+            regular sales. Unmet demand = demand − regular sales.
+          </p>
+          <ul>
+            <li>
+              One purchase covers an illustrative 12-week analysis period; all units are available at the
+              start.
+            </li>
+            <li>
+              No replenishment. Unmet demand is lost. All leftovers receive the assumed recovery value at
+              period end.
+            </li>
+            <li>
+              Full period-end disposition is a modeling assumption, not a verified Pokémon clearance
+              policy. If goods continue selling, a multi-period treatment is needed.
+            </li>
+            <li>
+              Freight, storage, returns, taxes and fixed expenses are excluded. Purchase cost is not a
+              complete landed cost or COGS measure.
+            </li>
+            <li>
+              Contribution is not net profit or cash flow. Purchase commitment does not represent the
+              timing of cash payments.
+            </li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="section split">
+        <div>
+          <p class="eyebrow">A CONDITIONAL FINDING</p>
+          <h2>USD 7,500 more committed.<br>Two very different outcomes.</h2>
+        </div>
+        <div>
+          <p>
+            At the fixed USD 25 purchase-cost and USD 10 recovery baseline, increasing the order from 600
+            to 900 units commits an additional <strong>USD 7,500</strong>.
+          </p>
+          <p>
+            If demand is 400 or 600, contribution falls by <strong>USD 4,500</strong>. If demand is 900,
+            contribution rises by <strong>USD 13,497</strong>.
+          </p>
+          <p>
+            The question becomes: what evidence would justify accepting the additional inventory
+            exposure? The available public data do not answer that.
+          </p>
+          <p class="small">
+            These baseline findings are fixed examples; the explorer above updates independently.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <p class="eyebrow">FROM ANALYSIS TO ACTION</p>
+        <h2>What needs to be true before ordering?</h2>
+        <div class="readiness-grid">
+
+          <article>
+            <span class="step">01</span>
+            <h3>Validate demand</h3>
+            <p>
+              Request comparable SKU sales, stock availability and forecast rationale. Revisit the demand
+              scenarios if the evidence supports a different range.
+            </p>
+          </article>
+
+          <article>
+            <span class="step">02</span>
+            <h3>Confirm the quote</h3>
+            <p>
+              Verify unit cost, MOQ, pack multiples, landed-cost components and payment terms. Update
+              feasible quantities and the cost definition.
+            </p>
+          </article>
+
+          <article>
+            <span class="step">03</span>
+            <h3>Check delivery readiness</h3>
+            <p>
+              Confirm sample approval, production capacity and delivery timing. Staged or late receipts
+              would invalidate the all-stock-at-start assumption.
+            </p>
+          </article>
+
+          <article>
+            <span class="step">04</span>
+            <h3>Resolve leftover treatment</h3>
+            <p>
+              Confirm continued selling, markdown, return or disposal options. Replace the
+              full-disposition assumption if stock carries into another period.
+            </p>
+          </article>
+        </div>
+        <p class="small">
+          Suggested checks for an illustrative planning decision—not a verified internal Pokémon
+          workflow.
+        </p>
+      </section>
+
+      <section class="section split">
+        <div>
+          <p class="eyebrow">METHOD &amp; CONTRIBUTION</p>
+          <h2>Make the assumptions visible.</h2>
+        </div>
+        <div>
+          <p>
+            I structured public product research, separated evidence from assumptions, and developed
+            scenario comparisons in Excel and Python before building a Power BI report. The web explorer
+            reproduces the same scenario logic.
+          </p>
+          <p>
+            This portfolio case was developed with AI assistance for research support, coding and
+            editing. It uses no proprietary operating data and claims no implemented business savings.
+          </p>
+          <div class="downloads">
+            <a href="downloads/sensitivity_scenarios.csv" download>Download 1,134 scenarios (CSV) ↗</a>
+            <a href="downloads/Eevee-PowerBI-Project.zip" download>Download Power BI project (ZIP) ↗</a>
+            <a href="downloads/scenarios.csv" download>Download baseline scenarios (CSV) ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section sources">
+        <p class="eyebrow">SOURCES &amp; SCOPE</p>
+        <h2>A traceable starting point.</h2>
+        <ol>
+          <li id="source-price">
+            <a href="https://www.siliconera.com/us-pokemon-center-now-selling-pennys-eevee-backpack/"
+               target="_blank" rel="noopener noreferrer">Siliconera: US Pokémon Center Now Selling Penny’s Eevee Backpack</a>
+            — May 14, 2025. Historical price and product description; reread October 3, 2026 (Pacific Time).
+          </li>
+          <li>
+            <a href="https://www.pokemon.com/us/news/pennys-eevee-themed-backpack-is-now-available-at-the-pokemon-center"
+               target="_blank" rel="noopener noreferrer">Pokémon: Penny’s Eevee-Themed Backpack Is Now Available at the Pokémon Center</a>
+            — official search result dated May 14, 2025. Full article text was not accessible in this review; retained as launch context only.
+          </li>
+        </ol>
+        <p>
+          Public research supports product context and the historical price reference. It does not
+          establish SKU demand, supplier costs, MOQ, production lead time or a recovery policy. The
+          broader company research is background; its separate numerical examples are not combined with
+          this model.
+        </p>
+        <p class="small">
+          Independent educational portfolio case. Not affiliated with or endorsed by The Pokémon Company
+          International. Pokémon names are used to identify the subject of analysis.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="projects.html">← Back to projects</a>
+      <a href="mailto:tsaihsua@marshall.usc.edu">Let’s discuss the trade-offs ↗</a>
+    </footer>
+  </body>
+</html>

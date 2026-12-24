@@ -1,4 +1,4 @@
-/* Projects 頁首 */
+/* Projects introduction. */
 .projects-page h1 {
   max-width: 580px;
   font-size: clamp(34px, 5vw, 44px);
@@ -15,7 +15,7 @@
   font-size: 13px;
 }
 
-/* 桌面兩張一排；每張獨立展開 */
+/* Each project opens independently within the two-column grid. */
 .project-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -28,7 +28,7 @@
   min-width: 0;
 }
 
-/* 正方形圖片留位 */
+/* Reserve a square frame for each image. */
 .project-image {
   position: relative;
   aspect-ratio: 1;
@@ -40,7 +40,7 @@
   background: var(--map-bg);
 }
 
-/* 只有圖片變淡，不影響文字 */
+/* Fade the image without changing the caption. */
 .project-image img {
   position: absolute;
   inset: 0;
@@ -50,7 +50,7 @@
   opacity: 0.6;
 }
 
-/* 暖白薄霧，讓底部的小字保持清晰 */
+/* Keep the caption legible over light artwork. */
 .project-image::after {
   content: "";
   position: absolute;
@@ -75,7 +75,7 @@
   font-size: 18px;
 }
 
-/* 標題與內容 */
+/* Project heading and summary. */
 .project-category {
   margin: 0 0 10px;
   color: var(--accent);
@@ -115,7 +115,15 @@
   border-left: 2px solid var(--accent-soft);
 }
 
-/* 保留研究構想的展開功能 */
+.case-link {
+  display: inline-block;
+  margin: 8px 0 16px;
+  color: var(--accent);
+  font-weight: bold;
+  text-underline-offset: 5px;
+}
+
+/* Expandable notes for early concepts. */
 .project-concept {
   border-top: 1px solid var(--border);
 }
@@ -170,7 +178,7 @@
   margin-top: 12px;
 }
 
-/* 手機改成一張一行 */
+/* Stack projects on narrow screens. */
 @media (max-width: 600px) {
   .project-list {
     grid-template-columns: minmax(0, 1fr);
